@@ -1,26 +1,29 @@
 <?php
 /**
- * Class Database Connection Engine (MySQLi Object-Oriented Singleton)
+ * Class Database Connection Engine (MySQLi Object-Oriented Singleton + Auto Native Types)
  * core/Database.php
  */
 
 class Database {
-    private static $instance = null;
-    private $mysqli;
+    private static ?Database $instance = null;
+    private mysqli $mysqli;
 
     private function __construct() {
         $config = require __DIR__ . '/../config/database.php';
         $dbConfig = $config['connections'][$config['default']];
 
-        $this->mysqli = new mysqli(
+        $this->mysqli = mysqli_init();
+        $this->mysqli->options(MYSQLI_OPT_INT_AND_FLOAT_NATIVE, 1);
+
+        $connected = @$this->mysqli->real_connect(
             $dbConfig['host'],
             $dbConfig['username'],
             $dbConfig['password'],
             $dbConfig['database'],
-            $dbConfig['port']
+            (int) $dbConfig['port']
         );
 
-        if ($this->mysqli->connect_error) {
+        if (!$connected || $this->mysqli->connect_error) {
             die("Kegagalan Sistem: Koneksi database tidak dapat dibangun. " . $this->mysqli->connect_error);
         }
 
@@ -34,14 +37,14 @@ class Database {
         $this->mysqli->query("SET time_zone = '{$offset}'");
     }
 
-    public static function getInstance() {
+    public static function getInstance(): Database {
         if (self::$instance === null) {
             self::$instance = new self();
         }
         return self::$instance;
     }
 
-    public function getConnection() {
+    public function getConnection(): mysqli {
         return $this->mysqli;
     }
 

@@ -1,5 +1,32 @@
+# Environment & Secrets
 .env
+.env.*
+!.env.example
+
+# Storage, Logs, Sessions, & Uploads
 /storage/logs/*
 !/storage/logs/.gitkeep
+/storage/cache/*
+!/storage/cache/.gitkeep
+/storage/sessions/*
+!/storage/sessions/.gitkeep
 /public/uploads/*
 !/public/uploads/.gitkeep
+*.log
+
+# Database Dumps & Backup
+*.sql
+*.sqlite
+*.bak
+
+# Local IDE, AI Agent, & OS Files
+.gemini/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Dependencies (Optional Safety)
+/vendor/
+/node_modules/

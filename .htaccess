@@ -1,0 +1,10 @@
+# Proteksi Root Direktori dari Akses Langsung Browser ke File Sensitif (.env, core, app, config, database)
+<FilesMatch "^(\.env|migrate\.php|seed\.php)">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(core|app|config|database|routes)/ - [F,L]
+</IfModule>

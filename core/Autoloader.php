@@ -1,14 +1,20 @@
 <?php
 /**
- * Core Autoloader Enterprise
+ * Core Autoloader Enterprise (Dilengkapi Proteksi Anti Path-Traversal / LFI)
  * core/Autoloader.php
  */
 
 spl_autoload_register(function ($class) {
+    // Hanya izinkan nama class alfanumerik & underscore (mencegah Path Traversal / LFI)
+    if (!preg_match('/^[a-zA-Z0-9_]+$/', (string) $class)) {
+        return;
+    }
+
     $rootDir = __DIR__ . '/../';
 
     $directories = [
         'core/',
+        'app/Providers/',
         'app/Http/Controllers/',
         'app/Http/Middleware/',
         'app/Http/Middlewares/',
@@ -20,7 +26,9 @@ spl_autoload_register(function ($class) {
         'app/Enums/',
         'app/Filters/',
         'app/Exports/',
-        'app/Traits/'
+        'app/Traits/',
+        'database/migrations/',
+        'database/seeders/'
     ];
 
     foreach ($directories as $dir) {
